@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organisation {
+  id       String    @id @default(uuid())
+  name     String
+  projects Project[]
+}
+
+enum ProjectStatus {
+  ACTIVE
+  ON_HOLD
+  CLOSED
+}
+
+model Project {
+  id             String        @id @default(uuid())
+  name           String
+  teamId         String
+  status         ProjectStatus @default(ACTIVE)
+  organisationId String
+  organisation   Organisation  @relation(fields: [organisationId], references: [id])
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([organisationId])
+  @@index([teamId])
+}
+
+enum AuditEventType {
+  MILESTONE_CREATED
+  MILESTONE_UPDATED
+  MILESTONE_CLOSED
+  MILESTONE_DELETED
+  MILESTONE_REOPENED
+}
+
+model AuditEntry {
+  id              String         @id @default(uuid())
+  eventType       AuditEventType
+  entityType      String
+  entityId        String
+  actorUserId     String
+  actorIp         String?
+  organisationId  String
+  previousState   Json?
+  newState        Json
+  createdAt       DateTime       @default(now())
+
+  @@index([organisationId, entityId])
+  @@index([organisationId, eventType])
+}
+
+model Notification {
+  id               String         @id @default(uuid())
+  recipientUserId  String
+  eventType        AuditEventType
+  projectId        String
+  organisationId   String
+  message          String
+  read             Boolean        @default(false)
+  createdAt        DateTime       @default(now())
+
+  @@index([organisationId, recipientUserId, read])
+}
