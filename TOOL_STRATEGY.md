@@ -10,6 +10,7 @@
 | 4 | Copilot Chat (Ask mode, decomposition prompt) | Needed to enumerate blast radius of a change request before writing code, per tech lead's instruction | Correctly listed most affected files; missed doc files and logging/security nuance — added manually |
 | 5 | Copilot Chat (role-based prompt) | Wanted spec-level architectural thinking, not generic CRUD output | Produced a strong first-draft SPEC.md structure; required correction on authorisation semantics |
 | 6 | Copilot Chat (few-shot via existing file) | Wanted new controller/route files to match an already-reviewed file's exact style | High fidelity match; one security gap (ownership check) still needed manual addition |
+| 7 | Copilot Chat `/tests` generation | Needed unit tests for `notification.repository.js` and `projectServiceClient.js` after discovering low coverage in `jest --coverage` output | Generated correct mock structure and assertion shape for Prisma-mocked repository tests; needed manual addition of the explicit cross-org negative test case, which the generic prompt didn't include unprompted |
 
 ## Scenario Responses
 
